@@ -1,0 +1,14 @@
+{
+  "title": "Scheme of Work: Intermediate Science, JSS 1, Second Term",
+  "header": { "subject": "Intermediate Science", "class_level": "JSS 1", "term": "Second term", "curriculum": "NERDC national curriculum (Nigeria, 2025 revision)" },
+  "weeks": [
+    { "week": 1, "topic": "Revision and resumption", "sub_topics": ["Review of first term work", "Class expectations"], "objectives": ["recall key ideas from first term"], "activities": "Quick quiz, group recap posters.", "resources": ["First term notes"], "assessment": "Oral quiz" },
+    { "week": 2, "topic": "Matter", "sub_topics": ["Meaning of matter", "States of matter"], "objectives": ["define matter", "identify the three states of matter"], "activities": "Sort classroom objects into solids, liquids and gases.", "resources": ["Water, ice, balloon"], "assessment": "Short written exercise" },
+    { "week": 3, "topic": "Changes of state", "sub_topics": ["Melting", "Evaporation", "Condensation"], "objectives": ["describe changes of state with examples"], "activities": "Observe ice melting and water evaporating in the sun.", "resources": ["Ice block, tin plate"], "assessment": "Labelled diagram" },
+    { "week": 4, "topic": "Separation of mixtures", "sub_topics": ["Sieving", "Winnowing", "Decantation", "Filtration"], "objectives": ["describe four separation methods", "choose a suitable method"], "activities": "Demonstrations with garri, rice and muddy water.", "resources": ["Sieve, tray, funnel, cloth"], "assessment": "Evaluation questions" },
+    { "week": 5, "topic": "Separation of mixtures (continued)", "sub_topics": ["Evaporation", "Magnetic separation"], "objectives": ["separate salt from salt water", "use a magnet to separate iron filings"], "activities": "Evaporate salt water; magnet and sand activity.", "resources": ["Salt, magnet, iron filings"], "assessment": "Practical worksheet" },
+    { "week": 6, "topic": "Mid-term break / test", "sub_topics": ["Mid-term assessment"], "objectives": ["demonstrate understanding of weeks 1-5"], "activities": "Written test.", "resources": ["Test paper"], "assessment": "Mid-term test" }
+  ],
+  "notes": "Adjust week 6 to your school calendar. Practical weeks need materials collected a week ahead.",
+  "check_this": [ { "claim": "Topic order", "reason": "Confirm against your state's approved scheme for the 2025 revision." } ]
+}

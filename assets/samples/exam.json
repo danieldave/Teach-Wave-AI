@@ -1,0 +1,17 @@
+{
+  "title": "Intermediate Science Class Test: Separation of Mixtures",
+  "header": { "subject": "Intermediate Science", "class_level": "JSS 1", "exam_style": "BECE", "duration": "45 minutes", "total_marks": 15 },
+  "instructions": ["Answer all questions in Section A.", "Answer any two questions in Section B.", "Write clearly and show your working."],
+  "objectives": [
+    { "n": 1, "question": "Which method is best for removing small stones from garri?", "options": { "A": "Filtration", "B": "Sieving", "C": "Evaporation", "D": "Decantation" }, "answer": "B", "explanation": "Sieving separates particles of different sizes.", "level": "support" },
+    { "n": 2, "question": "The liquid that passes through a filter is called the", "options": { "A": "residue", "B": "solute", "C": "filtrate", "D": "sediment" }, "answer": "C", "explanation": "Filtrate is the liquid that passes through.", "level": "core" },
+    { "n": 3, "question": "Winnowing works because chaff is", "options": { "A": "heavier than grain", "B": "lighter than grain", "C": "soluble in water", "D": "magnetic" }, "answer": "B", "explanation": "Moving air carries away the lighter chaff.", "level": "core" },
+    { "n": 4, "question": "Which mixture can NOT be separated by filtration?", "options": { "A": "Sand and water", "B": "Chalk and water", "C": "Salt and water", "D": "Mud and water" }, "answer": "C", "explanation": "Salt dissolves, so it passes through the filter.", "level": "stretch" },
+    { "n": 5, "question": "Pouring off a liquid after solids have settled is called", "options": { "A": "decantation", "B": "sieving", "C": "winnowing", "D": "distillation" }, "answer": "A", "explanation": "That is the definition of decantation.", "level": "support" }
+  ],
+  "theory": [
+    { "n": 1, "question": "(a) What is a mixture? (b) Give two examples of mixtures found at home.", "marks": 4, "level": "support", "marking_scheme": [ { "point": "Two or more substances not chemically combined", "marks": 2 }, { "point": "Any two correct examples (1 mark each)", "marks": 2 } ] },
+    { "n": 2, "question": "Describe how you would obtain clear water from muddy water using two methods.", "marks": 6, "level": "core", "marking_scheme": [ { "point": "Allow to settle, then decant", "marks": 3 }, { "point": "Filter the decanted water through cloth or filter paper", "marks": 3 } ] }
+  ],
+  "check_this": [ { "claim": "Total marks", "reason": "Section B asks for any two; adjust total if students answer fewer." } ]
+}

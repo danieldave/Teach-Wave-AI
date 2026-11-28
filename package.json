@@ -1,0 +1,14 @@
+{
+  "name": "teachwave-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "TeachWave AI: curriculum-true, low-data teaching co-pilot (static PWA + one guarded Vercel function).",
+  "license": "MIT",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "test": "node --test test/*.test.js test/*.test.mjs",
+    "dev": "node scripts/dev-server.js",
+    "dev:mock": "node scripts/dev-server.js --mock",
+    "smoke": "python3 scripts/smoke.py"
+  }
+}

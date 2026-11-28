@@ -1,0 +1,91 @@
+{
+  "title": "Separation of Mixtures: Sieving, Winnowing, Decantation and Filtration",
+  "header": {
+    "subject": "Intermediate Science",
+    "class_level": "JSS 1",
+    "term": "Second term",
+    "week": "4",
+    "topic": "Separation of Mixtures",
+    "sub_topic": "Sieving, winnowing, decantation and filtration",
+    "duration": "40 minutes",
+    "age_range": "10 to 12 years",
+    "period": "Single period"
+  },
+  "objectives": [
+    "define a mixture and give three examples from the home",
+    "explain why mixtures can be separated by physical methods",
+    "describe sieving, winnowing, decantation and filtration",
+    "choose a suitable method to separate a given everyday mixture",
+    "demonstrate filtration using a funnel and filter material"
+  ],
+  "instructional_materials": [
+    "Garri sieve and a small bowl of garri mixed with tiny stones",
+    "Tray of rice mixed with chaff (for winnowing)",
+    "Two transparent bottles, muddy water and clean water",
+    "Plastic funnel or cut bottle top, clean cloth or filter paper",
+    "Chart showing the four methods with labelled drawings"
+  ],
+  "reference_materials": [
+    "NERDC Intermediate Science curriculum for JSS 1 (2025 revision)",
+    "School-approved JSS 1 Intermediate Science textbook"
+  ],
+  "previous_knowledge": "Students already know that matter is anything that has weight and occupies space, and they have seen their parents pick stones from beans or sieve garri at home.",
+  "set_induction": "The teacher pours a handful of garri mixed with small stones into a bowl and asks: 'Your mother wants to make eba but there are stones in this garri. How will she remove them without picking each one by hand?' Students share ideas, and the teacher writes the topic on the board.",
+  "presentation": [
+    {
+      "title": "Step 1: What is a mixture?",
+      "teacher_activity": "Explains that a mixture is two or more substances put together that are not chemically joined, and can be separated by physical means. Shows garri with stones, sand with water and rice with chaff.",
+      "student_activity": "Name mixtures found at home or in the market (e.g. groundnut and shell, beans and stones, palm oil and water).",
+      "key_point": "The parts of a mixture keep their own properties and can be separated physically."
+    },
+    {
+      "title": "Step 2: Sieving and winnowing",
+      "teacher_activity": "Demonstrates sieving garri to remove stones, then winnows rice on a tray near the window so the light chaff is blown away.",
+      "student_activity": "Two volunteers repeat each method while the class observes and records what passes through and what stays behind.",
+      "key_point": "Sieving separates particles of different sizes; winnowing uses moving air to separate light from heavy particles."
+    },
+    {
+      "title": "Step 3: Decantation",
+      "teacher_activity": "Lets muddy water settle in a transparent bottle for a few minutes, then gently pours off the clearer water into another bottle.",
+      "student_activity": "Observe the sediment at the bottom and explain why it settled.",
+      "key_point": "Decantation separates a liquid from heavier solid particles that have settled."
+    },
+    {
+      "title": "Step 4: Filtration",
+      "teacher_activity": "Places a clean cloth in a funnel over a bottle and pours the decanted water through it. Introduces the words filtrate and residue.",
+      "student_activity": "In groups, filter a small sample and label the filtrate and residue in their notebooks.",
+      "key_point": "Filtration separates insoluble solids from a liquid; the liquid that passes through is the filtrate and the solid left behind is the residue."
+    }
+  ],
+  "lesson_content": "SEPARATION OF MIXTURES\nA mixture is made of two or more substances that are not chemically combined. Mixtures can be separated by physical methods.\n1. Sieving: separates particles of different sizes, e.g. stones from garri.\n2. Winnowing: uses wind to separate light particles from heavy ones, e.g. chaff from rice.\n3. Decantation: pouring off a liquid after the solid has settled, e.g. muddy water.\n4. Filtration: passing a mixture through a filter to separate an insoluble solid from a liquid. Filtrate = liquid that passes through. Residue = solid that remains.",
+  "evaluation": [
+    "What is a mixture?",
+    "State two methods used to separate a mixture of rice and chaff, and say which is better.",
+    "Explain the difference between filtrate and residue.",
+    "Which method would you use to separate sand from water? Give a reason."
+  ],
+  "summary": "Mixtures are substances mixed together without chemical combination. Depending on particle size, weight and whether a solid dissolves, we can separate them by sieving, winnowing, decantation or filtration, methods we already use at home and in the market.",
+  "assignment": [
+    "List five mixtures found in your home and state the method you would use to separate each.",
+    "Draw and label a filtration set-up made from household materials."
+  ],
+  "differentiation": {
+    "support": "Give support learners a picture card for each method to match with a real mixture before writing definitions.",
+    "stretch": "Ask stretch learners why filtration cannot separate salt from salt water, and what method could."
+  },
+  "local_context": [
+    "Sieving garri before making eba",
+    "Winnowing rice and beans at the market",
+    "Letting well water settle before use"
+  ],
+  "check_this": [
+    {
+      "claim": "Subject name 'Intermediate Science' for JSS 1",
+      "reason": "Confirm the subject title your school uses under the 2025 curriculum revision."
+    },
+    {
+      "claim": "Filtered water is not automatically safe to drink",
+      "reason": "Make sure students understand filtration alone does not kill germs; boiling or treatment is still needed."
+    }
+  ]
+}

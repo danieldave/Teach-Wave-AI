@@ -22,7 +22,7 @@ Every `/api/*` route runs the same checks, in this order:
 | 5 | **Body size cap.** Larger requests get `413`. | 12,000 chars | `MAX_BODY_CHARS` |
 | 6 | **Per-IP rate limit**, per minute and per day. Returns `429` with `Retry-After`. | 8/min, 60/day | `RATE_LIMIT_PER_MIN`, `RATE_LIMIT_PER_DAY` |
 | 7 | **Global daily cap** on paid AI calls, which bounds the worst-case daily bill. | 300/day | `AI_DAILY_CAP` |
-| 8 | **Output cap.** `max_completion_tokens` is clamped to 256–8000. | 4000 | `AI_MAX_TOKENS` |
+| 8 | **Output cap.** `max_completion_tokens` is clamped to 256–8000, and each tool has a lower budget of its own (the tutor gets 600). | 6000 | `AI_MAX_TOKENS` |
 
 Rate limits and the cap are stored in **Upstash Redis** (REST) when
 `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are set. Without Upstash,
@@ -39,15 +39,26 @@ Other protections:
   right now". The details go to the server log only.
 - The **model** comes from `OPENAI_MODEL`. If the provider rejects that model, the
   code retries once with `OPENAI_FALLBACK_MODEL`.
+- **No free-form prompts.** The client sends typed fields (`tool` plus `input`). The
+  server validates each field's type, length and allowed values, strips control
+  characters, and builds the prompt itself. Teacher notes are fenced in the prompt
+  as data, not instructions.
+- **Structured Outputs** (strict JSON schema) for every document tool. The server
+  rejects truncated or incomplete JSON with a generic 502.
 - The **system prompt** keeps content age-appropriate and tells the model to refuse
-  unsafe or non-educational requests. The UI also asks teachers not to include
-  student personal data.
+  unsafe or non-educational requests. The tutor's prompt forbids final answers.
+- **Client privacy guard.** The UI blocks sending text that looks like a phone
+  number or email address until the teacher confirms. All AI text is HTML-escaped
+  before rendering, and edits are plain text, so model output cannot inject markup.
+- **Content-Security-Policy** (meta tag, so it also applies on GitHub Pages)
+  allows scripts only from this site and the Firebase SDK host. `vercel.json` adds
+  HSTS, `X-Frame-Options: DENY`, `nosniff` and a strict Permissions-Policy.
 - Responses carry `Cache-Control: no-store`, `X-Content-Type-Options: nosniff` and
   `Vary: Origin`.
 
 The tests in `npm test` cover each check: origin, method, content type, size, rate
-limit, daily cap, kill switch, error redaction, the model fallback and the Upstash
-path.
+limit, daily cap, kill switch, error redaction, the model fallback, the Upstash
+path, input validation, malformed or truncated model output, and XSS escaping.
 
 > CORS stops *browsers* on other websites. A determined attacker can still script
 > requests and fake an `Origin` header. That is why the per-IP limits and the global
@@ -98,7 +109,14 @@ open the key named "Browser key (auto created by Firebase)":
    - Firebase Installations API (only if Analytics is used)
 3. Save. Changes can take up to five minutes to apply.
 
-### 3. Recommended
+### 3. Enable Google sign-in (only if you want cloud sync)
+
+In Firebase console, go to Authentication → Sign-in method and enable **Google**.
+Then check **Authorized domains** lists `danieldave.github.io` and
+`teach-wave-ai.vercel.app`. Without this step, cloud sync shows a friendly
+"not available" message and everything keeps working locally.
+
+### 4. Recommended
 
 - Firebase console → Authentication → Settings → **Authorized domains**: remove any
   domains you don't use.

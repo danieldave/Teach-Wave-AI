@@ -1,214 +1,303 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="system">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>TeachWave AI — Lesson Plans</title>
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="style.css" />
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#4b00ff"/>
-
-  <!-- Fonts & icons -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-  <link rel="icon" href="icons/icon-192.png" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TeachWave AI · Lesson notes, schemes and exams for African classrooms</title>
+  <meta name="description" content="Draft Nigerian-format lesson notes, schemes of work and WAEC/NECO/BECE-style exams in minutes. Low-data, offline-ready, teacher-reviewed.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self'; img-src 'self' data: blob: https://*.googleusercontent.com; font-src 'self'; connect-src 'self' https://teach-wave-ai.vercel.app https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://lessonly-ai.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Leave content empty to call the API on the same origin (Vercel). On GitHub Pages the app falls back to the Vercel API automatically. -->
+  <meta name="tw-api-base" content="">
+  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/boot.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
 </head>
+<body class="tw">
+  <a class="skip" href="#main">Skip to content</a>
 
-<body>
-  <header class="navbar">
-    <div class="logo"><i class="fas fa-robot"></i> TeachWave AI</div>
-    <nav class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#saved">Saved Lessons</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="hamburger"><i class="fas fa-bars"></i></div>
-  </header>
-
-<section class="hero" id="home">
-  <div class="hero-content">
-    <h1>Generate curriculum-ready lesson plans in seconds</h1>
-    <p>TeachWave AI crafts lessons tailored for Teachers, Students, and Parents — multilingual, printable, and sharable.</p>
-    <div class="hero-ctas">
-      <button id="scrollToForm" class="cta primary">Create Lesson Plan</button>
-      <!-- <button id="installBtn" class="cta">Install App</button> -->
-    </div>
-  </div>
-
-  <div class="hero-image">
-    <img src="images/hero.jpg" alt="TeachWave Illustration" class="hero-img" />
-  </div>
-</section>
-
-
-  <main>
-    <section class="lesson-form" id="formSection">
-      <h2>Create Your Lesson Plan</h2>
-      <form id="lessonForm" class="card glass" autocomplete="off" onsubmit="return false;">
-        <!-- Persona at top (option A) -->
-        <div class="form-row">
-          <label for="persona">User Type</label>
-          <select id="persona" required>
-            <option>Teacher</option>
-            <option>Student</option>
-            <option>Parent</option>
-          </select>
+  <!-- ===================== LANDING ===================== -->
+  <div id="landing" class="landing" data-view="landing">
+    <header class="lnav">
+      <div class="wrap lnav-in">
+        <a class="brand" href="#/" aria-label="TeachWave AI home"><span class="mark" data-icon="logo"></span><span>TeachWave</span><span class="brand-ai">AI</span></a>
+        <nav class="lnav-links" aria-label="Sections">
+          <a href="#tools">Tools</a><a href="#why">Why TeachWave</a><a href="#compare">Compare</a><a href="#guardrails">Privacy</a>
+        </nav>
+        <div class="lnav-act">
+          <button class="icon-btn" data-action="theme" aria-label="Switch colour theme"><span data-icon="contrast"></span></button>
+          <a class="btn btn-primary btn-sm" href="#/lesson_note"><span class="lg-only">Open workspace</span><span class="sm-only">Open app</span></a>
         </div>
-
-        <div class="form-row">
-          <label for="subject">Subject</label>
-          <select id="subject" required>
-            <option>Math</option>
-            <option>Science</option>
-            <option>English</option>
-            <option>History</option>
-            <option>Art</option>
-          </select>
-        </div>
-
-        <div class="form-row">
-          <label for="topic">Topic</label>
-          <input id="topic" type="text" placeholder="Enter topic" required/>
-        </div>
-
-        <div class="grid-3">
-          <div class="form-row">
-            <label for="grade">Grade Level</label>
-            <select id="grade" required>
-              <option>Grade 1</option>
-              <option>Grade 2</option>
-              <option>Grade 3</option>
-              <option>Grade 4</option>
-              <option>Grade 5</option>
-            </select>
-          </div>
-
-          <div class="form-row">
-            <label for="duration">Duration</label>
-            <select id="duration" required>
-              <option>30 mins</option>
-              <option>45 mins</option>
-              <option>60 mins</option>
-              <option>90 mins</option>
-            </select>
-          </div>
-
-          <div class="form-row">
-            <label for="teachingStyle">Teaching Style</label>
-            <select id="teachingStyle" required>
-              <option>Lecture</option>
-              <option>Interactive</option>
-              <option>Project-Based</option>
-              <option>Gamified</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <label for="preset">Preset</label>
-          <select id="preset">
-            <option>Creative Lesson</option>
-            <option>STEM Focused</option>
-            <option>Project-Based Learning</option>
-            <option>Gamified Lesson</option>
-            <option>Hands-On Activity</option>
-            <option>Minimal Resources</option>
-          </select>
-        </div>
-
-        <div class="form-row">
-          <label for="language">Language</label>
-          <select id="language">
-            <option>English</option>
-            <option>French</option>
-            <option>Spanish</option>
-            <option>Arabic</option>
-            <option>German</option>
-            <option>Chinese</option>
-            <option>Yoruba</option>
-            <option>Igbo</option>
-            <option>Hausa</option>
-          </select>
-        </div>
-
-        <div class="form-row">
-          <label for="notes">Additional Notes</label>
-          <textarea id="notes" placeholder="Any extra context or constraints"></textarea>
-        </div>
-
-        <div class="form-row actions">
-          <button type="button" id="generateBtn" class="big">Generate Lesson Plan</button>
-          <div id="genLoader" class="loader" hidden aria-hidden="true"></div>
-          <button type="button" id="clearBtn" class="small neutral">Clear</button>
-        </div>
-      </form>
-    </section>
-
-    <section class="output-section">
-      <h2>Generated Lesson Plan</h2>
-      <div id="output" class="output-card card glass">Your lesson plan will appear here...</div>
-
-      <div class="output-actions">
-        <button id="copyBtn" class="small"><i class="fas fa-copy"></i> Copy</button>
-        <button id="saveBtn" class="blur-btn"><i class="fas fa-save"></i> Save</button>
-        <button id="downloadBtn" class="small blur-btn"><i class="fas fa-download"></i> Download PDF</button>
-        <button id="docxBtn" class="small"><i class="fas fa-file-word"></i> Export .docx</button>
-        <button id="simplifyBtn" class="small"><i class="fas fa-magic"></i> Make Simpler</button>
       </div>
-      <div id="pdf-export-area" style="display:none;"></div>
-    </section>
+    </header>
 
-    <aside class="saved-plans" id="saved">
-      <h3>Saved Lessons</h3>
-      <ul id="savedList"></ul>
-      <div id="noSaved" class="muted">No saved lessons yet.</div>
+    <main class="hero-wrap" id="main-landing">
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <p class="pill"><span class="dot"></span>Built for the 2025 Nigerian curriculum and the move to CBT</p>
+          <h1 class="display">Lesson notes your school will sign. <span class="hl">Drafted in minutes, on a few kilobytes of data.</span></h1>
+          <p class="lead">TeachWave drafts lesson notes, schemes of work and WAEC, NECO and BECE-style exams in the formats Nigerian schools actually use. You review, edit and sign off. It works offline, prints cleanly and shares to WhatsApp.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="#/lesson_note">Write a lesson note <span data-icon="arrow"></span></a>
+            <a class="btn btn-ghost btn-lg" href="#/lesson_note?sample=1">See a finished sample</a>
+          </div>
+          <ul class="trust" aria-label="Highlights">
+            <li><span data-icon="check"></span>No sign-up needed</li>
+            <li><span data-icon="check"></span>Works offline</li>
+            <li><span data-icon="check"></span>Open source</li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="paper-card">
+            <div class="pc-top"><span class="pc-school">Lesson note · Week 4</span><span class="chip chip-ok"><span data-icon="check"></span>Reviewed by teacher</span></div>
+            <div class="pc-title">Separation of Mixtures</div>
+            <dl class="pc-grid">
+              <div><dt>Class</dt><dd>JSS 1</dd></div><div><dt>Subject</dt><dd>Intermediate Science</dd></div>
+              <div><dt>Duration</dt><dd>40 minutes</dd></div><div><dt>Term</dt><dd>Second</dd></div>
+            </dl>
+            <div class="pc-h">Behavioural objectives</div>
+            <ol class="pc-list"><li>define a mixture with three home examples</li><li>describe sieving, winnowing and filtration</li><li>demonstrate filtration with a funnel</li></ol>
+            <div class="pc-h">Presentation</div>
+            <div class="pc-steps"><span>Teacher sieves garri to remove stones</span><span>Students record what passes through</span></div>
+            <div class="pc-foot">AI-assisted draft · reviewed by teacher</div>
+          </div>
+          <div class="float f1"><span data-icon="wifi"></span><b>≈ 6 KB</b> per note</div>
+          <div class="float f2"><span data-icon="exam"></span>BECE-style · marking scheme</div>
+          <div class="float f3"><span data-icon="chat"></span>Parent note in Yorùbá</div>
+        </div>
+      </section>
+
+      <section class="wrap section" id="tools">
+        <p class="eyebrow">One workspace</p>
+        <h2 class="h1">Seven tools for the documents you're asked for every week</h2>
+        <div class="tool-grid">
+          <a class="tool-card" href="#/lesson_note"><span class="tc-ic" data-icon="note"></span><b>Lesson note</b><span>Nigerian format by default, with British, US and IB options. Objectives, set induction, teacher and student activities, evaluation and assignment.</span></a>
+          <a class="tool-card" href="#/scheme"><span class="tc-ic" data-icon="calendar"></span><b>Scheme of work</b><span>A full term, week by week. One tap turns any week into a lesson note.</span></a>
+          <a class="tool-card" href="#/exam"><span class="tc-ic" data-icon="exam"></span><b>Exams and CBT practice</b><span>WAEC, NECO and BECE-style objectives and theory, a marking scheme that adds up, and a separate answer key.</span></a>
+          <a class="tool-card" href="#/differentiate"><span class="tc-ic" data-icon="layers"></span><b>Differentiate</b><span>Rewrite any text for a reading level, add a special-needs support note and print in a dyslexia-friendly layout.</span></a>
+          <a class="tool-card" href="#/parent"><span class="tc-ic" data-icon="home"></span><b>Parents</b><span>Explain the homework in plain English, Yorùbá, Hausa, Igbo, Pidgin or French, with a ready WhatsApp message.</span></a>
+          <a class="tool-card" href="#/tutor"><span class="tc-ic" data-icon="chat"></span><b>Student tutor</b><span>A Socratic tutor that guides with hints and questions. It will not hand over final answers.</span></a>
+          <a class="tool-card" href="#/library"><span class="tc-ic" data-icon="library"></span><b>Library</b><span>Everything is saved on your device first, searchable and tagged. Cloud sync is optional.</span></a>
+        </div>
+      </section>
+
+      <section class="wrap section" id="why">
+        <p class="eyebrow">Why TeachWave</p>
+        <h2 class="h1">Designed around the classroom, not the chatbot</h2>
+        <div class="why-grid">
+          <article class="why">
+            <span class="why-ic" data-icon="target"></span>
+            <h3>True to the curriculum</h3>
+            <p>Documents follow the headings inspectors look for: behavioural objectives with measurable verbs, previous knowledge, set induction, step-by-step presentation, evaluation, summary and assignment. Exam marking schemes are checked so the points add up to each question's marks.</p>
+          </article>
+          <article class="why">
+            <span class="why-ic" data-icon="wifi"></span>
+            <h3>Low-data by design</h3>
+            <p>TeachWave sends and receives structured text only, so a full lesson note is a few kilobytes. There are no images, web fonts or trackers. The app keeps working offline, and your library, editing, printing and CBT practice all run without a connection.</p>
+          </article>
+          <article class="why">
+            <span class="why-ic" data-icon="shield"></span>
+            <h3>The teacher stays in charge</h3>
+            <p>Every line is editable before export. A "Check this" list flags facts worth verifying, and an "AI-assisted, reviewed by teacher" footer keeps it transparent. This follows UNESCO's human-centred guidance on AI for teachers.</p>
+          </article>
+        </div>
+
+        <div class="cbt-band">
+          <div>
+            <p class="eyebrow">Exams have moved to computers</p>
+            <h3 class="h2">Turn any objective paper into offline CBT practice</h3>
+            <p>WAEC and NECO began moving their papers to computer-based testing in 2026. TeachWave turns the objectives you write into a timed, on-screen practice test that runs on a phone, with no data used after it loads, and then reviews each answer.</p>
+          </div>
+          <a class="btn btn-primary" href="#/exam?sample=1">Try a CBT practice <span data-icon="arrow"></span></a>
+        </div>
+      </section>
+
+      <section class="wrap section" id="compare">
+        <p class="eyebrow">Honest comparison</p>
+        <h2 class="h1">How it compares</h2>
+        <p class="lead">Global AI suites have far more tools and integrations. TeachWave does fewer things, but it does the documents Nigerian classrooms need, and it's cheap to run.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison table">
+          <table class="compare">
+            <thead><tr><th scope="col"></th><th scope="col">TeachWave</th><th scope="col">Global AI suites<br><small>MagicSchool, Brisk, Gemini in Classroom</small></th><th scope="col">General chatbots</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Nigerian lesson-note format by default</th><td class="y">Yes</td><td class="p">Possible with prompting</td><td class="p">Possible with prompting</td></tr>
+              <tr><th scope="row">Scheme of work to lesson note in one tap</th><td class="y">Yes</td><td class="p">Partly</td><td class="n">No</td></tr>
+              <tr><th scope="row">WAEC, NECO and BECE style with a checked marking scheme</th><td class="y">Yes</td><td class="p">General quizzes</td><td class="p">Unchecked</td></tr>
+              <tr><th scope="row">Offline CBT practice for students</th><td class="y">Yes</td><td class="n">No</td><td class="n">No</td></tr>
+              <tr><th scope="row">Parent notes in Yorùbá, Hausa, Igbo and Pidgin</th><td class="y">Yes</td><td class="p">Varies</td><td class="p">Varies</td></tr>
+              <tr><th scope="row">Works offline and on low data</th><td class="y">Yes</td><td class="n">Needs a connection</td><td class="n">Needs a connection</td></tr>
+              <tr><th scope="row">No account needed</th><td class="y">Yes</td><td class="n">Sign-in required</td><td class="p">Varies</td></tr>
+              <tr><th scope="row">Breadth of tools and LMS integrations</th><td class="n">Small, focused</td><td class="y">Very broad</td><td class="p">Broad</td></tr>
+              <tr><th scope="row">Rubric grading and student analytics</th><td class="n">Not yet</td><td class="y">Yes</td><td class="n">No</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Local tools such as EduPlanNG and the TRCN and GMind platform also produce NERDC-aligned notes. TeachWave's focus is low data, offline use, transparent teacher review and open source. Comparisons reflect public product pages as of November 2026.</p>
+      </section>
+
+      <section class="wrap section" id="guardrails">
+        <p class="eyebrow">Guardrails</p>
+        <h2 class="h1">Safe for schools by default</h2>
+        <div class="guard-grid">
+          <div class="guard"><span data-icon="lock"></span><b>No student data</b><p>Don't type learners' names or contacts. TeachWave warns you if it spots a phone number or email before anything is sent.</p></div>
+          <div class="guard"><span data-icon="shield"></span><b>Age-appropriate</b><p>Every request carries rules for age-appropriate, respectful content, and anything unsafe is declined.</p></div>
+          <div class="guard"><span data-icon="device"></span><b>Yours, on your device</b><p>Your library lives in this browser. Cloud sync only happens if you sign in and switch it on.</p></div>
+          <div class="guard"><span data-icon="gauge"></span><b>Fair daily limit</b><p>The free service has a shared daily limit so it stays free. The app shows what's left today.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lfoot">
+      <div class="wrap lfoot-in">
+        <a class="brand" href="#/" aria-label="TeachWave home"><span class="mark" data-icon="logo"></span><span>TeachWave</span></a>
+        <p>Open-source teaching co-pilot, built in Nigeria. AI drafts can be wrong, so always review before use.</p>
+        <nav aria-label="Footer"><a href="https://github.com/danieldave/Teach-Wave-AI" rel="noopener">GitHub</a><a href="#guardrails">Privacy</a><a href="#/library">Library</a></nav>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================== APP ===================== -->
+  <div id="app" class="app" data-view="app" hidden>
+    <aside class="side" aria-label="Workspace navigation">
+      <a class="brand side-brand" href="#/"><span class="mark" data-icon="logo"></span><span>TeachWave</span></a>
+      <nav class="side-nav" id="sideNav"></nav>
+      <div class="side-foot">
+        <div class="meter" id="meter" aria-live="polite">
+          <div class="meter-row"><span>Today's free limit</span><b id="meterLeft">–</b></div>
+          <div class="meter-row"><span>Data used this session</span><b id="meterData">0 KB</b></div>
+        </div>
+        <button class="side-item" data-action="settings"><span data-icon="sliders"></span><span>Settings</span></button>
+      </div>
     </aside>
-  </main>
 
-  <footer>
-    <p>&copy; 2025 TeachWave AI — Built for Teachers, Students & Parents</p>
-  </footer>
+    <div class="main-col">
+      <header class="topbar">
+        <a class="brand top-brand" href="#/" aria-label="TeachWave home"><span class="mark" data-icon="logo"></span></a>
+        <div class="top-title"><h1 id="viewTitle" tabindex="-1">Lesson note</h1><p id="viewSub"></p></div>
+        <div class="top-act">
+          <span class="chip chip-off" id="offlineChip" hidden><span data-icon="wifioff"></span>Offline</span>
+          <button class="icon-btn" data-action="theme" aria-label="Switch colour theme"><span data-icon="contrast"></span></button>
+          <button class="icon-btn top-settings" data-action="settings" aria-label="Settings"><span data-icon="sliders"></span></button>
+        </div>
+      </header>
 
-  <!-- Firebase (compat) -->
-  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
-  <script src="firebase.js"></script>
+      <main id="main" class="work" tabindex="-1">
+        <!-- tool view -->
+        <section class="tool-view" id="toolView" hidden>
+          <form class="form-card" id="toolForm" novalidate>
+            <div id="formFields"></div>
+            <p class="privacy-note"><span data-icon="lock"></span>Don't include learners' names or personal details. <a href="#guardrails" data-action="privacy">Why?</a></p>
+            <div class="form-err" id="formErr" role="alert" hidden></div>
+            <div class="form-actions">
+              <button class="btn btn-primary btn-block" type="submit" id="genBtn"><span data-icon="spark"></span><span class="btn-lbl">Generate</span></button>
+              <button class="btn btn-ghost btn-sm" type="button" data-action="sample">Load sample</button>
+            </div>
+          </form>
 
-  <!-- Helpers -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+          <div class="canvas" id="canvas">
+            <div class="doc-toolbar" id="docToolbar" hidden></div>
+            <div class="doc-wrap">
+              <div class="empty" id="emptyState">
+                <div class="empty-art" aria-hidden="true"><span data-icon="note"></span></div>
+                <h2>Your document will appear here</h2>
+                <p>Fill in the brief and press Generate, or load a finished sample to explore. Everything is editable before you print or share.</p>
+              </div>
+              <div class="loading" id="loading" hidden aria-live="polite">
+                <div class="sk-head"></div><div class="sk"></div><div class="sk w80"></div><div class="sk w60"></div><div class="sk"></div><div class="sk w70"></div>
+                <p class="loading-msg" id="loadingMsg">Drafting…</p>
+              </div>
+              <article class="doc" id="doc" hidden></article>
+            </div>
+            <aside class="checks" id="checks" hidden></aside>
+          </div>
+        </section>
 
-  <!-- App -->
-  <script src="app.js"></script>
+        <!-- tutor -->
+        <section class="tutor-view" id="tutorView" hidden>
+          <div class="tutor-head">
+            <div class="badge-safe"><span data-icon="shield"></span><div><b>Tutor mode</b><span>Guides with hints and questions. It will not give final answers.</span></div></div>
+            <div class="tutor-meta">
+              <label class="sr-only" for="tutorSubject">Subject</label><input id="tutorSubject" class="input input-sm" placeholder="Subject (optional)" maxlength="80">
+              <label class="sr-only" for="tutorClass">Class</label><input id="tutorClass" class="input input-sm" placeholder="Class, e.g. JSS 2" maxlength="40">
+              <button class="btn btn-ghost btn-sm" data-action="tutor-reset" type="button">New chat</button>
+            </div>
+          </div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+          <form class="composer" id="composer">
+            <label class="sr-only" for="composerInput">Your question</label>
+            <textarea id="composerInput" class="input" rows="1" maxlength="1500" placeholder="Ask about a step you're stuck on…"></textarea>
+            <button class="btn btn-primary" type="submit" aria-label="Send"><span data-icon="send"></span></button>
+          </form>
+        </section>
 
-  <!-- Register service worker for PWA -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/service-worker.js').catch(e => console.warn('SW register failed', e));
-    }
+        <!-- library -->
+        <section class="library-view" id="libraryView" hidden>
+          <div class="lib-bar">
+            <div class="search"><span data-icon="search"></span><label class="sr-only" for="libSearch">Search library</label><input id="libSearch" class="input" type="search" placeholder="Search titles, subjects, classes, tags"></div>
+            <div class="chips" id="libFilters" role="group" aria-label="Filter by type"></div>
+          </div>
+          <div class="lib-grid" id="libGrid"></div>
+          <div class="empty" id="libEmpty" hidden>
+            <div class="empty-art" aria-hidden="true"><span data-icon="library"></span></div>
+            <h2>Nothing saved yet</h2>
+            <p>Documents you save live on this device and work offline. Turn on cloud sync in Settings to back them up.</p>
+            <a class="btn btn-primary" href="#/lesson_note">Write a lesson note</a>
+          </div>
+        </section>
+      </main>
+    </div>
 
-    let deferredPrompt;
-    const installBtn = document.getElementById('installBtn');
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBtn.style.display = 'inline-block';
-    });
-    installBtn.addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      installBtn.style.display = 'none';
-    });
+    <nav class="tabbar" id="tabbar" aria-label="Workspace"></nav>
+  </div>
 
-    document.getElementById('scrollToForm').addEventListener('click', () => {
-      document.getElementById('formSection').scrollIntoView({ behavior: 'smooth' });
-    });
-  </script>
+  <!-- settings -->
+  <dialog id="settings" class="sheet" aria-labelledby="settingsTitle">
+    <form method="dialog" class="sheet-in">
+      <div class="sheet-head"><h2 id="settingsTitle">Settings</h2><button class="icon-btn" value="close" aria-label="Close"><span data-icon="x"></span></button></div>
+      <fieldset class="set-group"><legend>Appearance</legend>
+        <div class="seg" role="radiogroup" aria-label="Theme" id="setTheme">
+          <label><input type="radio" name="theme" value="system"><span>System</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Text size" id="setSize">
+          <label><input type="radio" name="size" value="s"><span>A</span></label>
+          <label><input type="radio" name="size" value="m"><span class="t-m">A</span></label>
+          <label><input type="radio" name="size" value="l"><span class="t-l">A</span></label>
+        </div>
+        <label class="switch"><input type="checkbox" id="setDyslexia"><span>Dyslexia-friendly text<small>Wider spacing, heavier letters, no italics</small></span></label>
+        <label class="switch"><input type="checkbox" id="setMotion"><span>Reduce motion</span></label>
+      </fieldset>
+      <fieldset class="set-group"><legend>Data and privacy</legend>
+        <label class="switch"><input type="checkbox" id="setLowData"><span>Low-data mode<small>Shorter drafts and no cloud sync</small></span></label>
+        <label class="switch"><input type="checkbox" id="setFooter" checked><span>Show "AI-assisted, reviewed by teacher" footer on exports</span></label>
+      </fieldset>
+      <fieldset class="set-group"><legend>Document header</legend>
+        <label class="field"><span>School name</span><input class="input" id="setSchool" maxlength="80" placeholder="e.g. Government Secondary School, Ilaro"></label>
+        <label class="field"><span>Teacher's name</span><input class="input" id="setTeacher" maxlength="60" placeholder="Shown in the review footer"></label>
+      </fieldset>
+      <fieldset class="set-group"><legend>Cloud sync (optional)</legend>
+        <p class="fine" id="syncStatus">Off. Your library stays on this device.</p>
+        <div class="row"><button class="btn btn-ghost btn-sm" type="button" data-action="sync-signin" id="syncBtn">Sign in with Google to sync</button><button class="btn btn-ghost btn-sm" type="button" data-action="sync-now" id="syncNow" hidden>Sync now</button></div>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <!-- mobile "more" sheet -->
+  <dialog id="more" class="sheet sheet-bottom" aria-label="More tools">
+    <form method="dialog" class="sheet-in"><div class="more-grid" id="moreGrid"></div></form>
+  </dialog>
+
+  <!-- CBT -->
+  <div class="cbt" id="cbt" hidden role="dialog" aria-modal="true" aria-labelledby="cbtTitle"></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">TeachWave needs JavaScript to run.</p></noscript>
 </body>
 </html>
