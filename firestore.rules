@@ -1,0 +1,48 @@
+rules_version = '2';
+// TeachWave AI — Firestore security rules.
+// Deploy with:  firebase deploy --only firestore:rules --project lessonly-ai
+// Principle: every document belongs to exactly one signed-in user (anonymous
+// auth counts). Nobody can read anybody else's data, and there are no public reads.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function optString(d, k, max) { return !(k in d) || (d[k] is string && d[k].size() <= max); }
+
+    // Current layout: users/{uid}/docs/{docId}
+    function validDoc(d) {
+      return d.keys().hasOnly(['type', 'title', 'subject', 'klass', 'tags', 'json', 'v', 'reviewed', 'createdAt', 'updatedAt'])
+        && d.type is string && d.type.size() <= 24
+        && d.title is string && d.title.size() <= 200
+        && d.json is string && d.json.size() <= 200000
+        && optString(d, 'subject', 80)
+        && optString(d, 'klass', 40)
+        && (!('tags' in d) || (d.tags is list && d.tags.size() <= 12))
+        && (!('v' in d) || d.v is int)
+        && (!('reviewed' in d) || d.reviewed is bool);
+    }
+
+    match /users/{uid}/docs/{docId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validDoc(request.resource.data);
+    }
+
+    // Legacy layout (TeachWave v1): saved_lessons/{id} with a uid field.
+    match /saved_lessons/{id} {
+      allow read, delete: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'persona', 'subject', 'topic', 'grade', 'language', 'createdAt', 'html', 'text', 'cover'])
+        && request.resource.data.html is string && request.resource.data.html.size() <= 300000
+        && optString(request.resource.data, 'text', 200000)
+        && optString(request.resource.data, 'cover', 20000);
+      allow update: if false;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
